@@ -116,7 +116,9 @@ function saveLocal() {
 }
 
 function newUid() {
-  if (window.crypto?.randomUUID) return window.crypto.randomUUID().slice(0, 8);
+  if (window.crypto && window.crypto.randomUUID) {
+    return window.crypto.randomUUID().slice(0, 8);
+  }
   return Math.random().toString(36).slice(2, 10);
 }
 
@@ -135,7 +137,8 @@ function randomRoom() {
 
 function recentRooms() {
   try {
-    const list = JSON.parse(localStorage.getItem(STORE_KEY))?.rooms;
+    const data = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    const list = data && data.rooms;
     return Array.isArray(list) ? list : [];
   } catch {
     return [];
@@ -200,6 +203,10 @@ function myLabel() {
 /* ------------------------------------------------------------------ */
 /* 방                                                                  */
 /* ------------------------------------------------------------------ */
+function roomTitle() {
+  return state.room === DEFAULT_ROOM ? "기본 비서실" : state.room;
+}
+
 function roomQuery() {
   const url = new URL(location.href);
   url.hash = "";
@@ -230,7 +237,7 @@ function attachRoom() {
   state.notes = {};
   state.presence = {};
 
-  el.roomLabel.textContent = state.room === DEFAULT_ROOM ? "기본 비서실" : state.room;
+  el.roomLabel.textContent = roomTitle();
   el.roomCode.textContent = state.room;
   el.roomLabel.title = state.room;
 
@@ -286,7 +293,10 @@ function attachRoom() {
     { onlyOnce: true }
   );
 
-  if (state.connected) writePresence();
+  if (state.connected) {
+    setConn("ok", `실시간 연결됨 · ${roomTitle()} 방`);
+    writePresence();
+  }
 }
 
 function detach() {
@@ -378,11 +388,12 @@ function renderPresence() {
 
 function taskSort(a, b) {
   const rank = { "진행 중": 0, 대기: 1, 완료: 2 };
-  const sa = rank[a.status] ?? 1;
-  const sb = rank[b.status] ?? 1;
+  const sa = rank[a.status] === undefined ? 1 : rank[a.status];
+  const sb = rank[b.status] === undefined ? 1 : rank[b.status];
   if (sa !== sb) return sa - sb;
-  const pa = { 높음: 0, 보통: 1, 낮음: 2 }[a.priority] ?? 1;
-  const pb = { 높음: 0, 보통: 1, 낮음: 2 }[b.priority] ?? 1;
+  const prio = { 높음: 0, 보통: 1, 낮음: 2 };
+  const pa = prio[a.priority] === undefined ? 1 : prio[a.priority];
+  const pb = prio[b.priority] === undefined ? 1 : prio[b.priority];
   if (pa !== pb) return pa - pb;
   return (b.createdAt || 0) - (a.createdAt || 0);
 }
@@ -714,7 +725,7 @@ onValue(
   (snap) => {
     state.connected = snap.val() === true;
     if (state.connected) {
-      setConn("ok", `실시간 연결됨 · ${state.room === DEFAULT_ROOM ? "기본 비서실" : state.room} 방`);
+      setConn("ok", `실시간 연결됨 · ${roomTitle()} 방`);
       writePresence();
     } else {
       setConn("", "다시 연결하는 중…");
