@@ -287,8 +287,8 @@ function nowMs() {
 /* 데모 동료                                                            */
 /* ------------------------------------------------------------------ */
 const DEMO_PEOPLE = [
-  { id: "demo-coco", name: "데모", pickle: "코코", color: "#2f86d8", consonant: "ㅋ" },
-  { id: "demo-momo", name: "데모", pickle: "모모", color: "#d64c7f", consonant: "ㅁ" },
+  { id: "demo-coco", name: "코코", pickle: "", color: "#2f86d8", consonant: "ㅋ" },
+  { id: "demo-momo", name: "모모", pickle: "", color: "#d64c7f", consonant: "ㅁ" },
 ];
 
 const DEMO_LINES = {
@@ -730,18 +730,16 @@ export function createOffice(canvas, opts = {}) {
     const T = theme;
     const cx = d.x + DESK_W / 2;
     const cy = d.y + DESK_H + 28;
-    // 의자
-    ctx.beginPath();
-    ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+    // 의자 (책상 쪽을 향해 앉는 모양)
+    rr(ctx, cx - 11, cy - 10, 22, 19, 7);
     ctx.fillStyle = T.chair;
     ctx.fill();
     ctx.strokeStyle = T.cardEdge;
-    ctx.lineWidth = 1.4;
+    ctx.lineWidth = 1.3;
     ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cx, cy + 9, 8, Math.PI * 1.1, Math.PI * 1.9);
-    ctx.strokeStyle = T.cardEdge;
-    ctx.stroke();
+    rr(ctx, cx - 9, cy + 5, 18, 4, 2);
+    ctx.fillStyle = T.cardEdge;
+    ctx.fill();
     // 책상
     rr(ctx, d.x, d.y, DESK_W, DESK_H, 9);
     ctx.fillStyle = T.wood;
@@ -990,8 +988,8 @@ export function createOffice(canvas, opts = {}) {
     ctx.strokeStyle = T.cardEdge;
     ctx.lineWidth = 1.6;
     ctx.stroke();
-    ctx.strokeStyle = T.soft;
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = T.ink;
+    ctx.lineWidth = 1.7;
     const a = t * 0.12;
     ctx.beginPath();
     ctx.moveTo(x, y);
@@ -1266,7 +1264,7 @@ export function createOffice(canvas, opts = {}) {
     const lh = 15;
     const h = lines.length * lh + 12;
     let x = c.x - w / 2;
-    let y = c.y - 54 - h + (reduceMotion ? 0 : Math.sin(t * 4 + c.seed) * 1.2);
+    let y = c.y - 38 - h + (reduceMotion ? 0 : Math.sin(t * 4 + c.seed) * 1.2);
     x = clamp(x, 10, WORLD.w - w - 10);
     y = Math.max(8, y);
 

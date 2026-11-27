@@ -19,7 +19,7 @@ import {
   STATUS_COLORS,
   STATUS_ZONE,
   ZONE_STATUS,
-} from "./office.js?v=3";
+} from "./office.js?v=4";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD8wC83D5rq6Db_amX9FNlnv1CESmlCiPA",
@@ -500,12 +500,14 @@ function renderPresence() {
   el.floorLive.classList.toggle("idle", onlineList.length === 0);
 
   // 내 좌표는 서버에 남은 값을 한 번만 받아들인다 (새로고침해도 같은 자리)
-  if (!adoptedSelf) {
-    const mine = state.presence[state.uid];
-    if (mine && num(mine.x) !== null && num(mine.y) !== null) {
-      office.adoptSelf(num(mine.x), num(mine.y));
-      adoptedSelf = true;
-    }
+  const mineNow = state.presence[state.uid];
+  if (!adoptedSelf && mineNow && num(mineNow.x) !== null && num(mineNow.y) !== null) {
+    office.adoptSelf(num(mineNow.x), num(mineNow.y));
+    adoptedSelf = true;
+  }
+  // 다른 탭이 닫히며 남긴 오프라인 표시를 되살린다 (이 창은 아직 접속 중)
+  if (state.connected && mineNow && mineNow.online === false && document.visibilityState === "visible") {
+    writePresence();
   }
 
   const others = onlineList
