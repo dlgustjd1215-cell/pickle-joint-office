@@ -332,7 +332,9 @@ export function createOffice(canvas, opts = {}) {
 
   function resize() {
     const wrap = canvas.parentElement;
-    const w = Math.max(300, Math.round((wrap && wrap.clientWidth) || canvas.clientWidth || 900));
+    const host = wrap ? wrap.clientWidth : 0;
+    if (!host) return;
+    const w = Math.max(240, Math.round(host));
     const h = Math.round(w * (WORLD.h / WORLD.w));
     dpr = Math.min(2, window.devicePixelRatio || 1);
     scale = w / WORLD.w;
@@ -1330,6 +1332,10 @@ export function createOffice(canvas, opts = {}) {
     running = true;
     theme = currentTheme();
     resize();
+    requestAnimationFrame(() => {
+      resize();
+      draw(performance.now() / 1000);
+    });
     lastT = 0;
     raf = requestAnimationFrame(frame);
   }

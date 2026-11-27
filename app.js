@@ -19,7 +19,7 @@ import {
   STATUS_COLORS,
   STATUS_ZONE,
   ZONE_STATUS,
-} from "./office.js";
+} from "./office.js?v=3";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD8wC83D5rq6Db_amX9FNlnv1CESmlCiPA",
