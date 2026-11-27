@@ -85,3 +85,6 @@ Firebase Realtime Database 규칙(공개 링크로 공유하는 용도):
 - 검증·연동용 읽기 전용 창구로 `window.jointOffice` 가 있습니다.
   `jointOffice.people()` 로 화면 속 캐릭터(좌표·상태)를, `jointOffice.error()` 로 마지막 오류를 확인할 수 있습니다.
 - 좁은 화면에서는 바닥이 가로로 스크롤됩니다(캐릭터가 너무 작아지지 않도록 최소 폭 유지).
+- 에셋 주소에 `?v=` 값을 붙여 둡니다. 파일을 고친 뒤에는 `index.html`(styles.css, app.js)과
+  `app.js`의 `office.js` 버전을 함께 올려 주세요. GitHub Pages가 에셋을 10분가량 캐시하기 때문에,
+  버전을 올리지 않으면 새 HTML과 옛 스크립트가 섞여 보일 수 있습니다.
