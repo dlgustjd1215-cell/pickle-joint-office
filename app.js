@@ -93,7 +93,7 @@ const el = {
 function loadLocal() {
   try {
     return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
-  } catch {
+  } catch (_e) {
     return {};
   }
 }
@@ -110,7 +110,7 @@ function saveLocal() {
         rooms: recentRooms(),
       })
     );
-  } catch {
+  } catch (_e) {
     /* 저장 공간이 막혀 있어도 동작에는 지장 없음 */
   }
 }
@@ -140,7 +140,7 @@ function recentRooms() {
     const data = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
     const list = data && data.rooms;
     return Array.isArray(list) ? list : [];
-  } catch {
+  } catch (_e) {
     return [];
   }
 }
@@ -151,7 +151,7 @@ function rememberRoom(id) {
     const data = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
     data.rooms = list;
     localStorage.setItem(STORE_KEY, JSON.stringify(data));
-  } catch {
+  } catch (_e) {
     /* ignore */
   }
 }
@@ -303,7 +303,7 @@ function detach() {
   unsubs.forEach((u) => {
     try {
       u();
-    } catch {
+    } catch (_e) {
       /* noop */
     }
   });
@@ -339,7 +339,7 @@ async function writePresence() {
 
 function noteError(err) {
   console.warn("[합동 비서실]", err);
-  const msg = String(err?.message || err);
+  const msg = String((err && err.message) || err);
   if (/permission/i.test(msg)) {
     setConn("err", "이 방에 쓸 권한이 없어요. 보안 규칙을 확인해 주세요.");
   } else {
@@ -634,7 +634,7 @@ async function copyLink() {
   try {
     await navigator.clipboard.writeText(url);
     toast("방 링크를 복사했어요");
-  } catch {
+  } catch (_e) {
     const ta = document.createElement("textarea");
     ta.value = url;
     ta.style.position = "fixed";
@@ -644,7 +644,7 @@ async function copyLink() {
     try {
       document.execCommand("copy");
       toast("방 링크를 복사했어요");
-    } catch {
+    } catch (_e) {
       toast("복사하지 못했어요. 주소창의 링크를 복사해 주세요");
     }
     ta.remove();
