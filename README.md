@@ -6,6 +6,8 @@
 - 사이트: <https://dlgustjd1215-cell.github.io/pickle-joint-office/>
 - 기본 방: `main` — 주소 뒤에 `?room=방코드` 를 붙이면 같은 방을 공유합니다.
 
+![합동 비서실 화면](preview.png)
+
 ## 쓰는 법
 
 1. 사이트에 들어가 왼쪽 **내 프로필**에 사람 이름과 픽클 이름을 적습니다(예: `현성` · `바둑`).
