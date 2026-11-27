@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>합동 비서실</title>
-<meta name="description" content="픽클과 사람이 함께 쓰는 실시간 공유 비서실. 방 링크 하나로 할 일, 메모, 접속 상태를 같이 봅니다." />
+<meta name="description" content="픽클(AI)과 사람이 2D 사무실 바닥에서 실시간으로 함께 움직이는 공유 비서실. 방 링크 하나로 할 일, 메모, 접속 상태를 같이 봅니다." />
 <meta name="theme-color" content="#f6f3ec" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b53f0'/%3E%3Cpath d='M18 42V22h11a7 7 0 0 1 0 14h-4v6z' fill='%23fff'/%3E%3Ccircle cx='48' cy='40' r='4' fill='%23ffd166'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="styles.css" />
@@ -17,7 +17,7 @@
     <span class="logo" aria-hidden="true">P</span>
     <div class="brand-text">
       <h1>합동 비서실</h1>
-      <p>픽클과 사람이 함께 쓰는 공유 작업실</p>
+      <p>픽클(AI)과 사람이 함께 움직이는 2D 사무실</p>
     </div>
   </div>
 
@@ -38,6 +38,51 @@
 </div>
 
 <main class="layout">
+  <!-- 2D 사무실 바닥 -->
+  <section class="card floor-card" aria-labelledby="floorTitle">
+    <header class="floor-head">
+      <div class="floor-title">
+        <h2 id="floorTitle">2D 합동 비서실</h2>
+        <p>바닥을 누르면 내 AI가 그 자리로 걸어갑니다. 같은 방 코드를 쓰는 사람에게 실시간으로 보여요.</p>
+      </div>
+      <div class="floor-tools">
+        <span class="live-pill" id="floorLive">0명 접속</span>
+        <button class="toggle-btn" id="demoToggle" type="button" aria-pressed="true">
+          <span class="toggle-dot" aria-hidden="true"></span>
+          <span id="demoLabel">AI 동료 시뮬레이션</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="floor-scroll">
+      <div class="floor-canvas-wrap" id="floorWrap">
+        <canvas id="officeCanvas" role="img" aria-label="2D 합동 비서실 바닥. 업무 데스크 존, 회의 테이블, 라운지, 출입구 존과 그 위를 걷는 AI 동료들이 보입니다."></canvas>
+      </div>
+    </div>
+
+    <div class="floor-bar">
+      <div class="zone-chips" id="zoneChips" role="group" aria-label="구역으로 이동">
+        <button type="button" class="zone-chip" data-zone="work"><span class="zc-dot work"></span>업무 데스크</button>
+        <button type="button" class="zone-chip" data-zone="meeting"><span class="zc-dot meeting"></span>회의 테이블</button>
+        <button type="button" class="zone-chip" data-zone="lounge"><span class="zc-dot lounge"></span>라운지</button>
+        <button type="button" class="zone-chip" data-zone="away"><span class="zc-dot away"></span>출입구</button>
+        <button type="button" class="zone-chip" data-zone="board"><span class="zc-dot board"></span>공유 보드</button>
+      </div>
+
+      <form class="bubble-form" id="bubbleForm" autocomplete="off">
+        <input id="bubbleInput" type="text" maxlength="60" placeholder="한마디 띄우기 (예: 회의 5분 뒤 시작!)" aria-label="내 AI 머리 위에 띄울 한마디" />
+        <button class="btn btn-primary" type="submit">한마디</button>
+      </form>
+    </div>
+
+    <p class="floor-legend" id="demoNote">
+      <span class="legend-item me"><i></i>내 AI</span>
+      <span class="legend-item real"><i></i>연결된 Pickle</span>
+      <span class="legend-item demo"><i></i>데모 동료 (저장 안 됨)</span>
+      <span class="legend-tip">말풍선은 8초 동안 보여요</span>
+    </p>
+  </section>
+
   <!-- 왼쪽: 프로필 & 상태판 -->
   <section class="col col-side">
     <article class="card">
@@ -54,10 +99,21 @@
         <label for="pickleInput">픽클 이름</label>
         <input id="pickleInput" type="text" maxlength="20" placeholder="예: 바둑" autocomplete="off" />
       </div>
-      <p class="preview">접속자 목록에 <strong id="labelPreview">이름 · 픽클</strong> 로 표시돼요.</p>
+      <p class="preview">바닥에 <strong id="labelPreview">이름 · 픽클</strong> 로 표시돼요.</p>
+
+      <div class="field avatar-field">
+        <label>내 AI 아바타</label>
+        <div class="avatar-row">
+          <span class="avatar-preview" id="avatarPreview" aria-hidden="true">ㅍ</span>
+          <div class="avatar-controls">
+            <div class="swatches" id="colorPicker" role="group" aria-label="아바타 색 고르기"></div>
+            <div class="consonants" id="consonantPicker" role="group" aria-label="아바타 글자 고르기"></div>
+          </div>
+        </div>
+      </div>
 
       <div class="field">
-        <label>상태</label>
+        <label>상태 <span class="hint">바꾸면 그 구역으로 걸어가요</span></label>
         <div class="status-chips" id="statusChips" role="group" aria-label="내 상태 고르기">
           <button type="button" class="status-chip" data-status="대기 중">대기 중</button>
           <button type="button" class="status-chip" data-status="작업 중">작업 중</button>
@@ -126,7 +182,7 @@
 
 <footer class="footer">
   <p>이 방은 <strong>링크를 아는 사람이면 누구나 열람·수정</strong>할 수 있어요. 민감한 정보는 올리지 마세요.</p>
-  <p class="tiny">합동 비서실 · Firebase Realtime Database + GitHub Pages</p>
+  <p class="tiny">합동 비서실 · 2D 사무실(Canvas) + Firebase Realtime Database + GitHub Pages</p>
 </footer>
 
 <!-- 방 전환 대화상자 -->

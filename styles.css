@@ -188,6 +188,8 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
 }
 .col { display: grid; gap: 16px; min-width: 0; }
 
+.floor-card { grid-column: 1 / -1; order: -1; }
+
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .col-main { order: 1; }
@@ -482,6 +484,134 @@ textarea { resize: vertical; min-height: 56px; line-height: 1.5; }
 .footer p { margin: 0 0 4px; }
 .footer strong { color: var(--ink-soft); }
 .footer .tiny { font-size: 11px; }
+
+/* ---------- 2D 사무실 바닥 ---------- */
+.floor-card {
+  padding: 16px 16px 12px;
+  overflow: hidden;
+}
+.floor-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.floor-title h2 { font-size: 17px; font-weight: 800; }
+.floor-title p { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.floor-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.live-pill {
+  font-size: 11.5px; font-weight: 700; color: var(--green);
+  background: var(--green-soft); border-radius: 999px; padding: 4px 10px;
+}
+.toggle-btn {
+  font: inherit; font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card); color: var(--ink-soft);
+  cursor: pointer; transition: all 0.14s ease;
+}
+.toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+.toggle-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--line-strong);
+  box-shadow: 0 0 0 3px var(--bg-soft);
+  transition: background 0.14s ease;
+}
+.toggle-btn[aria-pressed="true"] {
+  color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  background: var(--accent-soft);
+}
+.toggle-btn[aria-pressed="true"] .toggle-dot { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+
+.floor-scroll {
+  overflow-x: auto; overflow-y: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  scrollbar-width: thin;
+}
+.floor-canvas-wrap { position: relative; width: 100%; }
+.floor-canvas-wrap canvas { display: block; width: 100%; touch-action: manipulation; }
+
+@media (max-width: 760px) {
+  .floor-canvas-wrap { min-width: 640px; }
+  .floor-head { gap: 8px; }
+  .floor-title h2 { font-size: 15.5px; }
+}
+
+.floor-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 12px;
+}
+.zone-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.zone-chip {
+  font: inherit; font-size: 11.5px; font-weight: 650;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink-soft);
+  cursor: pointer; transition: all 0.12s ease; white-space: nowrap;
+}
+.zone-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--card); }
+.zc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.zc-dot.work { background: #5b7cf0; }
+.zc-dot.meeting { background: #8f6bf5; }
+.zc-dot.lounge { background: #2fa97a; }
+.zc-dot.away { background: #d59526; }
+.zc-dot.board { background: #5b53f0; }
+
+.bubble-form { display: flex; gap: 6px; flex: 1 1 260px; min-width: 0; }
+.bubble-form input { flex: 1; min-width: 0; padding: 8px 11px; font-size: 13px; }
+.bubble-form .btn { padding: 8px 12px; }
+
+.floor-legend {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin: 10px 2px 0; font-size: 11px; color: var(--ink-faint);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-item i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--card); }
+.legend-item.me i { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.legend-item.real i { border-color: var(--green); }
+.legend-item.demo i { border-style: dashed; border-color: var(--ink-faint); }
+.legend-tip { margin-left: auto; }
+@media (max-width: 560px) { .legend-tip { margin-left: 0; } }
+
+/* ---------- 아바타 고르기 ---------- */
+.avatar-row { display: flex; gap: 10px; align-items: flex-start; }
+.avatar-preview {
+  flex: none; width: 46px; height: 46px; border-radius: 15px;
+  display: grid; place-items: center;
+  font-size: 19px; font-weight: 800; color: #fff;
+  background: var(--accent);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+  transition: background 0.15s ease;
+}
+.avatar-controls { flex: 1; min-width: 0; }
+.swatches { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 7px; }
+.swatch {
+  width: 19px; height: 19px; border-radius: 50%;
+  border: 2px solid var(--card); padding: 0; cursor: pointer;
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.swatch:hover { transform: scale(1.08); }
+.swatch.active { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px currentColor; }
+.consonants { display: flex; gap: 3px; flex-wrap: wrap; }
+.consonant {
+  font: inherit; font-size: 11px; font-weight: 700;
+  min-width: 21px; height: 21px; padding: 0 4px;
+  border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg-soft); color: var(--ink-soft); cursor: pointer;
+}
+.consonant:hover { border-color: var(--accent); color: var(--accent); }
+.consonant.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.consonant.auto { font-size: 10px; letter-spacing: -0.02em; }
+
+.avatar-mini {
+  flex: none; width: 22px; height: 22px; border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; color: #fff;
+  background: var(--accent);
+}
+.people .who { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
 
 /* ---------- 등장 애니메이션 ---------- */
 .card, .task, .note { animation: rise 0.2s ease both; }
